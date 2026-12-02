@@ -1,0 +1,22 @@
+# Workflow :- Should have name
+name: Hello
+
+# on :- tells when the workflow should run
+on:
+  workflow_dispatch:  
+
+# jobs should be inside the workflow
+# One Workflow YAML file can have multiple job, i.e "jobs" is written.
+# jobs tell what workflow should do.
+jobs:
+  # 1st job name
+  say-hello:
+    # where the jobs runs is called as runners
+    # creats an ephemeral container with ubuntu images
+    runs-on: ubuntu-22.04  
+    # that emphemeral container will have steps to executes, hence name those steps and use "run:" to execute command 
+    
+    # steps should be inside the jobs
+    steps:
+      - name: Say hell to everyone
+        run: echo "Hello World"

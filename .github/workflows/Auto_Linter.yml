@@ -6,7 +6,7 @@ on:
 
 
 jobs:
-  code:
+  code-linting:
     runs-on: ubuntu-22.04
     steps:
       - name: cloning/checkout the code 
@@ -14,5 +14,6 @@ jobs:
       - name: installing ruff for linting tool for python code
         run: pip install ruff
       - name: msg
-        run : echo "run successfully"
-        
+        run: echo "run successfully"
+      - name: checking code
+        run: ruff check .

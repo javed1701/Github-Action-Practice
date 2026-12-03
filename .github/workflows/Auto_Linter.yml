@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: cloning/checkout the code 
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
       - name: installing ruff for linting tool for python code
         run: pip install ruff
       - name: msg

@@ -17,3 +17,5 @@ jobs:
         run: echo "run successfully"
       - name: checking code
         run: ruff check .
+      - name: message
+        run: echo "checking complete"

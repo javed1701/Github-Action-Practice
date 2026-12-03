@@ -21,7 +21,7 @@ jobs:
       - name: install linter
         run: pip install ruff
       - name: msg
-        run: echo "run successfully
+        run: echo "run successfully"
         # this step will check will code using linting tool
       - name: checking code
         run: ruff check .

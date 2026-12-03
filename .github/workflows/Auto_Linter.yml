@@ -9,12 +9,20 @@ jobs:
   code-linting:
     runs-on: ubuntu-22.04
     steps:
+        # this will automatically clone the code from main branch into runner
       - name: cloning/checkout the code 
         uses: actions/checkout@v4
-      - name: installing ruff for linting tool for python code
+        # setting up python
+      - name: Installing python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+        # this is will install lint tool
+      - name: install linter
         run: pip install ruff
       - name: msg
-        run: echo "run successfully"
+        run: echo "run successfully
+        # this step will check will code using linting tool
       - name: checking code
         run: ruff check .
       - name: message

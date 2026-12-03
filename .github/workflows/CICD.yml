@@ -1,0 +1,48 @@
+#workflow
+name: CI/CD
+
+on:
+  workflow_dispatch:
+
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code checkout/clone from github
+        run: echo "Cloning the code"
+
+  codetest:
+    needs: checkout
+    runs-on: ubuntu-latest
+    steps:
+      - name: scanning the code
+        run: echo "SAST and DAST of code through sonarqube"
+
+  build:
+    needs: codetest
+    runs-on: ubuntu-latest
+    steps:
+      - name: build the image
+        run: echo "Docker build creats the image"
+
+  imagescan:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: scan the image
+        run: echo "Scanning the docker image through trivy"
+
+  push:
+    needs: imagescan
+    runs-on: ubuntu-latest
+    steps:
+      - name: push the image
+        run: echo "Pushing the build artifact into amazon ECR"
+
+  deployment:
+    needs: push
+    runs-on: ubuntu-latest
+    steps:
+      - name: deployement
+        run: echo "Deploying the artifact using docker compose"
